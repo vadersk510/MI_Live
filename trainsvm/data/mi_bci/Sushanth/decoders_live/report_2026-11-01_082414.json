@@ -1,0 +1,1345 @@
+{
+ "subject": "Sushanth",
+ "runs": [
+  "2026-10-28_224609_screening",
+  "2026-10-28_224923_screening",
+  "2026-10-28_225237_screening",
+  "2026-10-28_231734_screening",
+  "2026-10-28_232043_screening",
+  "2026-10-28_232354_screening",
+  "2026-10-28_233019_screening",
+  "2026-10-28_233333_screening",
+  "2026-10-28_233700_screening",
+  "2026-10-29_152836_screening",
+  "2026-10-29_153208_screening",
+  "2026-10-29_220013_screening",
+  "2026-10-29_220326_screening",
+  "2026-10-29_220643_screening",
+  "2026-10-29_221106_screening",
+  "2026-10-29_221415_screening",
+  "2026-10-29_221731_screening",
+  "2026-10-29_222133_screening",
+  "2026-10-29_223129_screening",
+  "2026-10-31_201352_screening",
+  "2026-10-31_201701_screening",
+  "2026-11-01_151959_screening",
+  "2026-11-01_152309_screening",
+  "2026-11-01_152617_screening",
+  "2026-11-01_153202_screening"
+ ],
+ "skipped": [
+  "2026-10-28_224550_screening (empty or shorter than 20 s)",
+  "2026-10-28_231319_screening (empty or shorter than 20 s)",
+  "2026-10-29_153533_screening (BAD signal: hum [161.4, 41.9] uV at 50.0 Hz, [15.73, 4.04] uV left after the filter, EEG [1467.9, 376.2] uV)",
+  "2026-10-29_160942_screening: 20 trial(s) left out (EEG late / lost over Bluetooth)",
+  "2026-10-29_161726_screening: 20 trial(s) left out (EEG late / lost over Bluetooth)",
+  "2026-10-29_213210_screening (BAD signal: hum [73.5, 23.0] uV at 49.875 Hz, [1.01, 0.17] uV left after the filter, EEG [107.8, 12.6] uV)",
+  "2026-10-29_213323_screening (BAD signal: hum [120.3, 38.8] uV at 50.0 Hz, [10.54, 2.14] uV left after the filter, EEG [1075.9, 219.4] uV)",
+  "2026-10-29_222754_screening (BAD signal: hum [49.8, 1488.7] uV at 49.875 Hz, [0.11, 1.53] uV left after the filter, EEG [5.4, 7.1] uV)",
+  "2026-10-30_222220_screening (BAD signal: hum [8.9, 167.1] uV at 50.125 Hz, [0.33, 2.13] uV left after the filter, EEG [35.5, 27.4] uV)",
+  "2026-10-30_222536_screening (BAD signal: hum [6.0, 141.5] uV at 50.125 Hz, [0.22, 1.82] uV left after the filter, EEG [23.7, 14.8] uV)",
+  "2026-10-30_223144_screening: 20 trial(s) left out (EEG late / lost over Bluetooth)",
+  "2026-10-30_223456_screening: 20 trial(s) left out (EEG late / lost over Bluetooth)",
+  "2026-10-31_191120_screening (empty or shorter than 20 s)",
+  "2026-10-31_191146_screening: 20 trial(s) left out (EEG late / lost over Bluetooth)",
+  "2026-10-31_191501_screening: 20 trial(s) left out (EEG late / lost over Bluetooth)",
+  "2026-10-31_201352_screening: 4 trial(s) left out (EEG late / lost over Bluetooth)"
+ ],
+ "created": "2026-11-01 08:24:05",
+ "trials": 462,
+ "mode": "all",
+ "mode_text": "ALL saved recordings of this subject (every day) + BCI IV 2b",
+ "days": [
+  "2026-10-28",
+  "2026-10-29",
+  "2026-10-31",
+  "2026-11-01"
+ ],
+ "cleaning": {
+  "on": true,
+  "trials": 462,
+  "removed": 48,
+  "reasons": {
+   "power outlier": 48
+  },
+  "bluetooth_removed": 4,
+  "per_run": {
+   "2026-10-28_224609_screening": 3,
+   "2026-10-28_224923_screening": 3,
+   "2026-10-28_225237_screening": 1,
+   "2026-10-28_231734_screening": 2,
+   "2026-10-28_232043_screening": 1,
+   "2026-10-28_232354_screening": 2,
+   "2026-10-28_233019_screening": 4,
+   "2026-10-28_233333_screening": 5,
+   "2026-10-28_233700_screening": 1,
+   "2026-10-29_152836_screening": 2,
+   "2026-10-29_153208_screening": 3,
+   "2026-10-29_220013_screening": 1,
+   "2026-10-29_220326_screening": 1,
+   "2026-10-29_220643_screening": 2,
+   "2026-10-29_221106_screening": 5,
+   "2026-10-29_221415_screening": 4,
+   "2026-10-29_221731_screening": 2,
+   "2026-10-29_222133_screening": 2,
+   "2026-10-29_223129_screening": 0,
+   "2026-10-31_201352_screening": 0,
+   "2026-10-31_201701_screening": 1,
+   "2026-11-01_151959_screening": 2,
+   "2026-11-01_152309_screening": 1,
+   "2026-11-01_152617_screening": 0,
+   "2026-11-01_153202_screening": 0
+  },
+  "accuracy_without": 0.5086580086580087,
+  "accuracy_with": 0.5064935064935064
+ },
+ "erd_mu": {
+  "lateralisation": 0.04913458490939078,
+  "p": 0.2784160413374984
+ },
+ "erd_beta": {
+  "lateralisation": 0.015611360848050732,
+  "p": 0.4007831587175787
+ },
+ "candidates": {
+  "fbcsp_svm | 2b only": {
+   "type": "fbcsp_svm",
+   "weighting": "2b only",
+   "accuracy": 0.48484848484848486,
+   "correct": 224,
+   "trials": 462,
+   "p": 0.7573482938715084,
+   "per_run": [
+    {
+     "run": "2026-10-28_224609_screening",
+     "correct": 7,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_224923_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_225237_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_231734_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232043_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232354_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233019_screening",
+     "correct": 14,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233333_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233700_screening",
+     "correct": 7,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_152836_screening",
+     "correct": 7,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_153208_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220013_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220326_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220643_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221106_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221415_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221731_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_222133_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_223129_screening",
+     "correct": 0,
+     "trials": 4
+    },
+    {
+     "run": "2026-10-31_201352_screening",
+     "correct": 5,
+     "trials": 16
+    },
+    {
+     "run": "2026-10-31_201701_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_151959_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152309_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152617_screening",
+     "correct": 15,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_153202_screening",
+     "correct": 2,
+     "trials": 2
+    }
+   ]
+  },
+  "fbcsp_svm | 2b + yours": {
+   "type": "fbcsp_svm",
+   "weighting": "2b + yours",
+   "accuracy": 0.49567099567099565,
+   "correct": 229,
+   "trials": 462,
+   "p": 0.5919566994664008,
+   "per_run": [
+    {
+     "run": "2026-10-28_224609_screening",
+     "correct": 7,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_224923_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_225237_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_231734_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232043_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232354_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233019_screening",
+     "correct": 15,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233333_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233700_screening",
+     "correct": 7,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_152836_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_153208_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220013_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220326_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220643_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221106_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221415_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221731_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_222133_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_223129_screening",
+     "correct": 1,
+     "trials": 4
+    },
+    {
+     "run": "2026-10-31_201352_screening",
+     "correct": 5,
+     "trials": 16
+    },
+    {
+     "run": "2026-10-31_201701_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_151959_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152309_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152617_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_153202_screening",
+     "correct": 2,
+     "trials": 2
+    }
+   ]
+  },
+  "fbcsp_svm | yours only": {
+   "type": "fbcsp_svm",
+   "weighting": "yours only",
+   "accuracy": 0.4805194805194805,
+   "correct": 222,
+   "trials": 462,
+   "p": 0.8116315587881955,
+   "per_run": [
+    {
+     "run": "2026-10-28_224609_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_224923_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_225237_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_231734_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232043_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232354_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233019_screening",
+     "correct": 15,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233333_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233700_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_152836_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_153208_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220013_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220326_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220643_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221106_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221415_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221731_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_222133_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_223129_screening",
+     "correct": 0,
+     "trials": 4
+    },
+    {
+     "run": "2026-10-31_201352_screening",
+     "correct": 5,
+     "trials": 16
+    },
+    {
+     "run": "2026-10-31_201701_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_151959_screening",
+     "correct": 6,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152309_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152617_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_153202_screening",
+     "correct": 0,
+     "trials": 2
+    }
+   ]
+  },
+  "csp_svm | 2b only": {
+   "type": "csp_svm",
+   "weighting": "2b only",
+   "accuracy": 0.5021645021645021,
+   "correct": 232,
+   "trials": 462,
+   "p": 0.48144956618343027,
+   "per_run": [
+    {
+     "run": "2026-10-28_224609_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_224923_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_225237_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_231734_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232043_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232354_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233019_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233333_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233700_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_152836_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_153208_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220013_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220326_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220643_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221106_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221415_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221731_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_222133_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_223129_screening",
+     "correct": 1,
+     "trials": 4
+    },
+    {
+     "run": "2026-10-31_201352_screening",
+     "correct": 7,
+     "trials": 16
+    },
+    {
+     "run": "2026-10-31_201701_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_151959_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152309_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152617_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_153202_screening",
+     "correct": 1,
+     "trials": 2
+    }
+   ]
+  },
+  "csp_svm | 2b + yours": {
+   "type": "csp_svm",
+   "weighting": "2b + yours",
+   "accuracy": 0.5021645021645021,
+   "correct": 232,
+   "trials": 462,
+   "p": 0.48144956618343027,
+   "per_run": [
+    {
+     "run": "2026-10-28_224609_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_224923_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_225237_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_231734_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232043_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232354_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233019_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233333_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233700_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_152836_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_153208_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220013_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220326_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220643_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221106_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221415_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221731_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_222133_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_223129_screening",
+     "correct": 1,
+     "trials": 4
+    },
+    {
+     "run": "2026-10-31_201352_screening",
+     "correct": 7,
+     "trials": 16
+    },
+    {
+     "run": "2026-10-31_201701_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_151959_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152309_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152617_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_153202_screening",
+     "correct": 0,
+     "trials": 2
+    }
+   ]
+  },
+  "csp_svm | yours only": {
+   "type": "csp_svm",
+   "weighting": "yours only",
+   "accuracy": 0.487012987012987,
+   "correct": 225,
+   "trials": 462,
+   "p": 0.7273258463666765,
+   "per_run": [
+    {
+     "run": "2026-10-28_224609_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_224923_screening",
+     "correct": 14,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_225237_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_231734_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232043_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232354_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233019_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233333_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233700_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_152836_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_153208_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220013_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220326_screening",
+     "correct": 7,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220643_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221106_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221415_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221731_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_222133_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_223129_screening",
+     "correct": 0,
+     "trials": 4
+    },
+    {
+     "run": "2026-10-31_201352_screening",
+     "correct": 7,
+     "trials": 16
+    },
+    {
+     "run": "2026-10-31_201701_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_151959_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152309_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152617_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_153202_screening",
+     "correct": 0,
+     "trials": 2
+    }
+   ]
+  },
+  "logvar_svm | 2b only": {
+   "type": "logvar_svm",
+   "weighting": "2b only",
+   "accuracy": 0.5021645021645021,
+   "correct": 232,
+   "trials": 462,
+   "p": 0.48144956618343027,
+   "per_run": [
+    {
+     "run": "2026-10-28_224609_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_224923_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_225237_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_231734_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232043_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232354_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233019_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233333_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233700_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_152836_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_153208_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220013_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220326_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220643_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221106_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221415_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221731_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_222133_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_223129_screening",
+     "correct": 1,
+     "trials": 4
+    },
+    {
+     "run": "2026-10-31_201352_screening",
+     "correct": 7,
+     "trials": 16
+    },
+    {
+     "run": "2026-10-31_201701_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_151959_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152309_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152617_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_153202_screening",
+     "correct": 1,
+     "trials": 2
+    }
+   ]
+  },
+  "logvar_svm | 2b + yours": {
+   "type": "logvar_svm",
+   "weighting": "2b + yours",
+   "accuracy": 0.5064935064935064,
+   "correct": 234,
+   "trials": 462,
+   "p": 0.40804330053359916,
+   "per_run": [
+    {
+     "run": "2026-10-28_224609_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_224923_screening",
+     "correct": 14,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_225237_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_231734_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232043_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232354_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233019_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233333_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233700_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_152836_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_153208_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220013_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220326_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220643_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221106_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221415_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221731_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_222133_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_223129_screening",
+     "correct": 1,
+     "trials": 4
+    },
+    {
+     "run": "2026-10-31_201352_screening",
+     "correct": 7,
+     "trials": 16
+    },
+    {
+     "run": "2026-10-31_201701_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_151959_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152309_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152617_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_153202_screening",
+     "correct": 0,
+     "trials": 2
+    }
+   ]
+  },
+  "logvar_svm | yours only": {
+   "type": "logvar_svm",
+   "weighting": "yours only",
+   "accuracy": 0.5,
+   "correct": 231,
+   "trials": 462,
+   "p": 0.5185504338165697,
+   "per_run": [
+    {
+     "run": "2026-10-28_224609_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_224923_screening",
+     "correct": 14,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_225237_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_231734_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232043_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_232354_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233019_screening",
+     "correct": 12,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233333_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-28_233700_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_152836_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_153208_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220013_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220326_screening",
+     "correct": 7,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_220643_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221106_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221415_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_221731_screening",
+     "correct": 9,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_222133_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-10-29_223129_screening",
+     "correct": 0,
+     "trials": 4
+    },
+    {
+     "run": "2026-10-31_201352_screening",
+     "correct": 7,
+     "trials": 16
+    },
+    {
+     "run": "2026-10-31_201701_screening",
+     "correct": 13,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_151959_screening",
+     "correct": 8,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152309_screening",
+     "correct": 11,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_152617_screening",
+     "correct": 10,
+     "trials": 20
+    },
+    {
+     "run": "2026-11-01_153202_screening",
+     "correct": 0,
+     "trials": 2
+    }
+   ]
+  }
+ },
+ "chosen": "logvar_svm | 2b + yours",
+ "accuracy": 0.5064935064935064,
+ "p": 0.40804330053359916,
+ "p_corrected": 1.0,
+ "verdict": "NOT READY",
+ "by_day": {
+  "2026-10-28": {
+   "correct": 93,
+   "trials": 180
+  },
+  "2026-10-29": {
+   "correct": 90,
+   "trials": 184
+  },
+  "2026-10-31": {
+   "correct": 20,
+   "trials": 36
+  },
+  "2026-11-01": {
+   "correct": 31,
+   "trials": 62
+  }
+ },
+ "model_name": "log power + SVM 8-30 Hz - Sushanth, 2b + yours, all saved days (4)"
+}

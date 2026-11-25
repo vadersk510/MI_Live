@@ -1,0 +1,8 @@
+# Jetson/Ubuntu: keep numpy 1.x (JetPack tools such as OpenCV are built for it) and a scipy that matches it;
+# the Ubuntu scipy (e.g. 1.8 on 22.04) is too old, so pip installs its own (--upgrade in setup_linux.sh).
+numpy>=1.22,<2
+scipy>=1.10
+scikit-learn>=1.3
+sounddevice
+pyserial
+pytest

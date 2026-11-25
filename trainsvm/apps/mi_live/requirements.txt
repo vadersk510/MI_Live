@@ -1,0 +1,7 @@
+numpy
+scipy
+scikit-learn
+sounddevice
+pyserial
+reportlab
+pytest

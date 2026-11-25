@@ -1,0 +1,18 @@
+{
+ "subject": "Sushanth",
+ "days": [
+  {
+   "day": "2026-11-05",
+   "sessions": 2,
+   "trials": 1
+  }
+ ],
+ "total_trials": 1,
+ "trial_samples": 2000,
+ "trial_window_s": [
+  -3.0,
+  5.0
+ ],
+ "updated": "2026-11-05 19:00:08",
+ "trainings": []
+}

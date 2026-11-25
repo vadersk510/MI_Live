@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# logs and run output
+logs/
+*.log
+trainsvm/apps/mi_live/_out/*
+!trainsvm/apps/mi_live/_out/train2b_cache_notch/
+trainsvm/apps/mi_bci/_out/
+trainsvm/apps/mi_live/capsule_bridge/logs/
+
+# backups made by the install / fix scripts
+*.bak
+*.bak_*
+MI_Live_backup_*/
+
+# local reports
+mi_live_bt_report.txt
+bt_diag.txt

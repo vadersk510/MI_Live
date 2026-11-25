@@ -1,0 +1,73 @@
+{
+ "subject": "Sushanth",
+ "day": "2026-11-05",
+ "session": "session_02",
+ "kind": "calibration",
+ "saved": "2026-11-05 19:00:08",
+ "fs": 250,
+ "channels": [
+  "A1",
+  "C3",
+  "C4",
+  "A2"
+ ],
+ "trial_window_s": [
+  -3.0,
+  5.0
+ ],
+ "trial_samples": 2000,
+ "trial_seconds": 8.0,
+ "trials": 0,
+ "left": 0,
+ "right": 0,
+ "imagery_trials": 0,
+ "runs": [
+  {
+   "run": "2026-11-05_185952_screening",
+   "run_type": "screening",
+   "block": 1,
+   "trials_late_or_lost": 0,
+   "seconds": 8.1,
+   "trials": 0,
+   "left": 0,
+   "right": 0,
+   "trials_cut_off": 1,
+   "stopped_early": true,
+   "source": "/home/eeg/Desktop/MI_Live/trainsvm/data/mi_bci/Sushanth/2026-11-05_185952_screening"
+  }
+ ],
+ "skipped": [],
+ "signal_check": {
+  "rms_8_30": [
+   7.0,
+   1.8
+  ],
+  "hum_50": [
+   0.3,
+   0.6
+  ],
+  "hum_left": [
+   0.03,
+   0.01
+  ],
+  "mains_hz": 50.0,
+  "mains_drift_hz": 0.0,
+  "slow_1_4": [
+   12.8,
+   10.2
+  ],
+  "ptp": [
+   459.0,
+   851.0
+  ],
+  "alpha_peak_hz": 9.5,
+  "level": 2,
+  "verdict": "BAD",
+  "advice": [
+   "C4: almost no EEG (1.8 uV) - pad not touching the scalp?"
+  ],
+  "samples_per_s": 250.6,
+  "longest_pause_s": 0.25
+ },
+ "note": null
+}

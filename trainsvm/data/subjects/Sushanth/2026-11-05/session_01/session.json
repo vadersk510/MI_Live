@@ -1,0 +1,42 @@
+{
+ "subject": "Sushanth",
+ "day": "2026-11-05",
+ "session": "session_01",
+ "kind": "test",
+ "saved": "2026-11-05 18:31:35",
+ "fs": 250,
+ "channels": [
+  "A1",
+  "C3",
+  "C4",
+  "A2"
+ ],
+ "trial_window_s": [
+  -3.0,
+  5.0
+ ],
+ "trial_samples": 2000,
+ "trial_seconds": 8.0,
+ "trials": 1,
+ "left": 1,
+ "right": 0,
+ "imagery_trials": 1,
+ "runs": [
+  {
+   "run": "2026-11-05_183119_screening",
+   "run_type": "screening",
+   "block": null,
+   "trials_late_or_lost": 0,
+   "seconds": 15.6,
+   "trials": 1,
+   "left": 1,
+   "right": 0,
+   "trials_cut_off": 0,
+   "stopped_early": true,
+   "source": "/home/eeg/Desktop/MI_Live/trainsvm/data/mi_bci/Sushanth/2026-11-05_183119_screening"
+  }
+ ],
+ "skipped": [],
+ "signal_check": null,
+ "note": null
+}

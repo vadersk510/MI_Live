@@ -1,0 +1,35 @@
+{
+ "rms_8_30": [
+  0.0,
+  0.0
+ ],
+ "hum_50": [
+  0.0,
+  0.1
+ ],
+ "hum_left": [
+  0.0,
+  0.0
+ ],
+ "mains_hz": 49.875,
+ "mains_drift_hz": 0.0,
+ "slow_1_4": [
+  0.0,
+  0.0
+ ],
+ "ptp": [
+  1.0,
+  9.0
+ ],
+ "alpha_peak_hz": 7.0,
+ "level": 2,
+ "verdict": "BAD",
+ "advice": [
+  "C3: almost no EEG (0.0 uV) - pad not touching the scalp?",
+  "C4: almost no EEG (0.0 uV) - pad not touching the scalp?"
+ ],
+ "samples_per_s": 250.7,
+ "longest_pause_s": 0.16,
+ "when": "2026-11-03_170705",
+ "source": "network"
+}

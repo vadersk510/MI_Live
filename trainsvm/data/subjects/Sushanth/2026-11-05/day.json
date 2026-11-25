@@ -1,0 +1,24 @@
+{
+ "day": "2026-11-05",
+ "sessions": [
+  {
+   "session": "session_01",
+   "kind": "test",
+   "saved": "2026-11-05 18:31:35",
+   "runs": 1,
+   "trials": 1,
+   "left": 1,
+   "right": 0
+  },
+  {
+   "session": "session_02",
+   "kind": "calibration",
+   "saved": "2026-11-05 19:00:08",
+   "runs": 1,
+   "trials": 0,
+   "left": 0,
+   "right": 0
+  }
+ ],
+ "trials": 1
+}

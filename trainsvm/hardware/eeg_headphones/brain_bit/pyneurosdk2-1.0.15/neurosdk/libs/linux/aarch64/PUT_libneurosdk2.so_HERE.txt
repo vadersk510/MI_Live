@@ -1,0 +1,3 @@
+Put libneurosdk2.so for aarch64 here (BrainBit NeuroSDK2 native library, not included).
+There is no ARM64 build for the headphones, so on the Jetson MI Live uses capsule_bridge instead.
+(Placeholder note written for the GitHub repo; the original note on the Jetson was too deep in the folder tree to copy.)

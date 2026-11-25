@@ -1,0 +1,138 @@
+{
+  "subject": "Sushanth",
+  "run_type": "screening",
+  "started": "2026-11-05_183119",
+  "fs": 250,
+  "channels": [
+    "A1",
+    "C3",
+    "C4",
+    "A2"
+  ],
+  "timing": {
+    "beep": 0.0,
+    "cue": 3.0,
+    "cue_off": 4.25,
+    "task_end": 7.0,
+    "rest": [
+      1.5,
+      2.5
+    ]
+  },
+  "app": "mi_live",
+  "cued_test": true,
+  "calm_screen": true,
+  "model": "YOURS 2026-11-01_082414: log power + SVM 8-30 Hz - Sushanth, 2b + yours, all saved days (4) (51 %, NOT READY)",
+  "mains_hz": 50.0,
+  "summary": {
+    "trials": 1,
+    "excluded": 0,
+    "accuracy": 1.0,
+    "correct": 1,
+    "p": 0.5,
+    "n_left": 1,
+    "n_right": 0,
+    "confusion": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "max_kappa_chance95": 0.0
+  },
+  "decoder": {
+    "kind": "live_linear_cov",
+    "bands": [
+      [
+        8.0,
+        30.0
+      ]
+    ],
+    "feature": "logvar",
+    "W": null,
+    "mean": [
+      -0.3348132086161767,
+      -0.27826299624449047
+    ],
+    "scale": [
+      0.46850978695949685,
+      0.42713584813913463
+    ],
+    "coef": [
+      -0.21325224096269577,
+      0.2448974724307121
+    ],
+    "intercept": -0.00042183294191424573,
+    "meta": {
+      "name": "log power + SVM 8-30 Hz - Sushanth, 2b + yours, all saved days (4)",
+      "spec": "logvar_svm",
+      "montage": "ear_bipolar",
+      "win_s": 2.0,
+      "subject": "Sushanth",
+      "weighting": "2b + yours",
+      "score": 0.5064935064935064,
+      "p_corrected": 1.0,
+      "verdict": "NOT READY",
+      "trained_on_runs": [
+        "2026-10-28_224609_screening",
+        "2026-10-28_224923_screening",
+        "2026-10-28_225237_screening",
+        "2026-10-28_231734_screening",
+        "2026-10-28_232043_screening",
+        "2026-10-28_232354_screening",
+        "2026-10-28_233019_screening",
+        "2026-10-28_233333_screening",
+        "2026-10-28_233700_screening",
+        "2026-10-29_152836_screening",
+        "2026-10-29_153208_screening",
+        "2026-10-29_220013_screening",
+        "2026-10-29_220326_screening",
+        "2026-10-29_220643_screening",
+        "2026-10-29_221106_screening",
+        "2026-10-29_221415_screening",
+        "2026-10-29_221731_screening",
+        "2026-10-29_222133_screening",
+        "2026-10-29_223129_screening",
+        "2026-10-31_201352_screening",
+        "2026-10-31_201701_screening",
+        "2026-11-01_151959_screening",
+        "2026-11-01_152309_screening",
+        "2026-11-01_152617_screening",
+        "2026-11-01_153202_screening"
+      ],
+      "days": [
+        "2026-10-28",
+        "2026-10-29",
+        "2026-10-31",
+        "2026-11-01"
+      ],
+      "train_mode": "all"
+    },
+    "fs": 250,
+    "hop": 10
+  },
+  "stopped_early": true,
+  "stream": {
+    "timing": "clock",
+    "bad_cues": [],
+    "n_bad": 0,
+    "n_cues": 1,
+    "resyncs": 0,
+    "lost_s": 0.0,
+    "samples_per_s": 250.4,
+    "longest_pause_s": 0.2,
+    "arrow_gap_s": null
+  },
+  "source": "network",
+  "source_status": {
+    "connected": true,
+    "peer": "127.0.0.1",
+    "received": 21100
+  },
+  "n_samples": 3900,
+  "finished": "2026-11-05_183135"
+}

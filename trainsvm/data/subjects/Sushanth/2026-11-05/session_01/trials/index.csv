@@ -1,0 +1,2 @@
+trial,file,hand,label,run,run_type,cue_sample,samples,seconds,missing_samples,stream_ok
+1,csv/trial_001_left.csv,left,1,2026-11-05_183119_screening,screening,2000,2000,8.0,0,1

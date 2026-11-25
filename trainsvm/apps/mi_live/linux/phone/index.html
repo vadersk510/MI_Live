@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- MI Live phone page. Served by linux/bot_bridge.py on the Jetson (http://<jetson-ip>:8080).
+     Live data: Server-Sent Events from /events (20 messages a second).
+     Buttons:   /press (COMMAND), /stop, /cmd?d=F|B|S&speed=N (repeated every 100 ms while held), /set?...
+     Layout:    one column in portrait, two columns in landscape (CSS grid + orientation media query). -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MI Live">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<title>MI Live</title>
+<style>
+:root{
+  --bg:#0f1720; --card:#17222e; --card2:#1d2a38; --line:#2a3a4c; --fg:#eef2f6; --dim:#8fa1b3;
+  --left:#3d8bfd; --right:#f39c4a; --good:#33c27a; --warn:#f2c14e; --bad:#e5534b;
+  --r:clamp(12px,2.6vmin,18px); --gap:clamp(8px,1.8vmin,14px);
+  --big:clamp(26px,6.4vmin,44px); --mid:clamp(15px,3.4vmin,20px); --small:clamp(12px,2.7vmin,15px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+body{touch-action:none}
+#app{height:100vh;height:100dvh;display:grid;gap:var(--gap);
+  padding:max(var(--gap),env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right))
+          max(var(--gap),env(safe-area-inset-bottom)) max(var(--gap),env(safe-area-inset-left));
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;
+  grid-template-areas:"top" "dec" "cmd" "drive"}
+@media (orientation:landscape){
+  #app{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+    grid-template-areas:"top top" "dec drive" "cmd drive"}
+}
+.card{background:var(--card);border-radius:var(--r);padding:var(--gap);min-height:0}
+
+/* top status chips */
+#top{grid-area:top;display:flex;gap:6px;align-items:center;min-width:0;overflow:hidden}
+.chip{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;
+  padding:5px 10px;font-size:var(--small);color:var(--dim);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dim);flex:none;transition:background .25s}
+.dot.ok{background:var(--good)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)}
+#who{margin-left:auto;font-size:var(--small);color:var(--dim);overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;min-width:0;flex:1 1 0;text-align:right}
+.chip{flex:none} #gear{flex:none}
+#gear{background:var(--card);border:0;color:var(--fg);border-radius:999px;width:34px;height:30px;font-size:17px}
+
+/* decision card */
+#dec{grid-area:dec;display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1.6vmin,12px)}
+#state{font-size:clamp(28px,min(9.5vw,7.5vh),60px);font-weight:800;text-align:center;letter-spacing:.5px;transition:color .2s;
+  line-height:1.1}
+#sub{text-align:center;font-size:var(--small);color:var(--dim);min-height:1.2em}
+.bar{position:relative;height:clamp(26px,min(8vw,5.5vh),48px);background:var(--card2);border-radius:999px;overflow:hidden}
+.fill{position:absolute;top:0;bottom:0;width:50%;will-change:transform}
+#fl{right:50%;background:var(--left);transform-origin:right center;transform:scaleX(0)}
+#fr{left:50%;background:var(--right);transform-origin:left center;transform:scaleX(0)}
+.mid{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--fg);opacity:.55}
+.tick{position:absolute;top:0;bottom:0;width:2px;background:var(--warn);opacity:0;transition:opacity .2s}
+.lbl{display:flex;justify-content:space-between;font-size:var(--mid);font-weight:700}
+.lbl .l{color:var(--left)} .lbl .r{color:var(--right)}
+#hold{height:clamp(8px,1.4vh,12px);background:var(--card2);border-radius:999px;overflow:hidden}
+#holdf{height:100%;width:100%;transform-origin:left center;transform:scaleX(0);background:var(--warn);will-change:transform}
+#steady{font-size:var(--small);color:var(--dim);text-align:center;min-height:1.2em}
+#last{font-size:var(--mid);text-align:center}
+
+/* buttons */
+button{font:inherit;border:0;color:var(--fg);border-radius:var(--r);touch-action:none;cursor:pointer;
+  transition:transform .08s ease,filter .15s,background .2s}
+button:active,button.on{transform:scale(.97);filter:brightness(1.18)}
+#cmd{grid-area:cmd;width:100%;padding:clamp(14px,3.6vmin,24px) 8px;font-size:clamp(20px,5vmin,30px);font-weight:800;
+  background:var(--warn);color:#111}
+#cmd.on{background:var(--good);color:#06140c;filter:none;transform:none}
+#cmd.dis{background:var(--line);color:var(--dim)}
+#drive{grid-area:drive;display:grid;gap:var(--gap);min-width:0;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"fwd fwd" "stop back" "speed speed"}
+@media (orientation:landscape){
+  #drive{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto 1fr auto;grid-template-areas:"fwd" "stop" "back" "speed"}
+}
+#fwd,#back{background:#28507f;font-size:clamp(18px,4.4vmin,26px);font-weight:800;
+  padding:clamp(14px,3.6vmin,26px) 6px;min-height:clamp(54px,11vmin,90px)}
+#fwd{grid-area:fwd} #back{grid-area:back}
+#stop{grid-area:stop;background:var(--bad);font-size:clamp(18px,4.4vmin,26px);font-weight:800;padding:clamp(12px,3vmin,20px) 6px}
+#speed{grid-area:speed;display:flex;align-items:center;gap:10px;font-size:var(--small);color:var(--dim)}
+input[type=range]{flex:1;accent-color:var(--right);height:30px;touch-action:none}
+
+/* banner + settings sheet */
+#banner{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translate(-50%,-160%);
+  background:var(--bad);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;font-size:var(--small);
+  transition:transform .25s ease;z-index:5;white-space:nowrap}
+#banner.show{transform:translate(-50%,0)} #banner.amber{background:var(--warn);color:#111}
+#sheet{position:fixed;inset:0;background:rgba(5,10,15,.72);display:none;z-index:6;align-items:center;justify-content:center}
+#sheet.show{display:flex}
+#sheet .card{width:min(92vw,440px);max-height:90dvh;overflow:auto;touch-action:pan-y}
+#sheet h2{margin:4px 0 10px;font-size:var(--mid)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row span{font-size:var(--small);color:var(--dim)} .row b{font-size:var(--mid);min-width:4.2em;text-align:center}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:46px;height:42px;background:var(--card2);font-size:22px;font-weight:700}
+#close{width:100%;margin-top:12px;padding:12px;background:var(--card2);font-weight:700}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <div class="chip"><span class="dot" id="dJet"></span><span id="tJet">Jetson</span></div>
+    <div class="chip"><span class="dot" id="dEeg"></span><span id="tEeg">EEG</span></div>
+    <div class="chip"><span class="dot" id="dBot"></span><span id="tBot">Robot</span></div>
+    <div id="who"></div>
+    <button id="gear" aria-label="settings">&#9881;</button>
+  </div>
+
+  <div class="card" id="dec">
+    <div id="state">…</div>
+    <div id="sub">connecting to the Jetson</div>
+    <div class="lbl"><span class="l">&#9664; LEFT <span id="pl"></span></span><span class="r"><span id="pr"></span> RIGHT &#9654;</span></div>
+    <div class="bar"><div class="fill" id="fl"></div><div class="fill" id="fr"></div>
+      <div class="tick" id="tl"></div><div class="tick" id="tr"></div><div class="mid"></div></div>
+    <div id="hold"><div id="holdf"></div></div>
+    <div id="steady"></div>
+    <div id="last"></div>
+  </div>
+
+  <button id="cmd" class="dis">COMMAND</button>
+
+  <div id="drive">
+    <button id="fwd">&#9650; FORWARD</button>
+    <button id="stop">STOP</button>
+    <button id="back">&#9660; BACK</button>
+    <label id="speed">speed <input type="range" id="sp" min="80" max="255" value="__SPEED__"><b id="spv">__SPEED__</b></label>
+  </div>
+</div>
+
+<div id="banner"></div>
+
+<div id="sheet"><div class="card">
+  <h2>COMMAND rule</h2>
+  <div class="row"><span>Turn when one side stays at or above</span>
+    <div class="step"><button data-k="threshold" data-d="-5">&minus;</button><b id="vthreshold">–</b><button data-k="threshold" data-d="5">+</button></div></div>
+  <div class="row"><span>…for this long</span>
+    <div class="step"><button data-k="hold_s" data-d="-0.5">&minus;</button><b id="vhold_s">–</b><button data-k="hold_s" data-d="0.5">+</button></div></div>
+  <div class="row"><span>Each turn lasts</span>
+    <div class="step"><button data-k="move_s" data-d="-0.1">&minus;</button><b id="vmove_s">–</b><button data-k="move_s" data-d="0.1">+</button></div></div>
+  <button id="close">Done</button>
+</div></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+const get = url => fetch(url, {cache: "no-store"}).catch(() => {});
+
+// ------------------------------------------------------------ live data (Server-Sent Events)
+let S = null, tMsg = 0, lastTurnKey = null, settings = null, tEdited = 0;
+let target = 0, shown = 0, holdTarget = 0, holdShown = 0;
+
+function connect() {
+  const es = new EventSource("/events");          // the browser reconnects by itself if Wi-Fi drops
+  es.onmessage = ev => { try { S = JSON.parse(ev.data); tMsg = performance.now(); render(); } catch (e) {} };
+}
+connect();
+
+function dot(el, cls) { el.className = "dot" + (cls ? " " + cls : ""); }
+
+function render() {
+  const L = S.live;
+  // chips
+  dot($("dJet"), "ok"); $("tJet").textContent = "Jetson";
+  dot($("dBot"), S.serial ? "ok" : "bad"); $("tBot").textContent = S.serial ? "Robot " + S.line : "Robot off";
+  if (!L) {
+    dot($("dEeg"), "bad"); $("tEeg").textContent = "MI Live off";
+    $("state").textContent = "MI LIVE OFF"; $("state").style.color = "var(--dim)";
+    $("sub").textContent = "start MI Live on the Jetson"; setCmd("dis", "COMMAND");
+    target = 0; holdTarget = 0; $("steady").textContent = ""; $("last").textContent = "";
+    banner("MI Live is not running", true); return;
+  }
+  banner("", false);
+  const e = L.eeg || {};
+  const eegOk = e.on && !e.stalled;
+  dot($("dEeg"), !eegOk ? "bad" : (e.rate && e.rate < 0.9 * e.fs) ? "warn" : "ok");
+  $("tEeg").textContent = !e.on ? "EEG off" : e.stalled ? "NO EEG" : (e.rate ? "EEG " + e.rate + "/s" : "EEG");
+  $("who").textContent = (L.subject || "") + (L.model ? " · " + L.model : "");
+
+  // big state text
+  let txt, col, sub = L.text || "";
+  if (!eegOk) { txt = "NO EEG"; col = "var(--bad)"; sub = "headphones on and connected?"; }
+  else if (L.busy) { txt = L.busy.toUpperCase(); col = "var(--dim)"; sub = "running on the Jetson"; }
+  else if (L.mode === "continuous") { txt = L.cmd; col = L.cmd === "LEFT" ? "var(--left)" : L.cmd === "RIGHT" ? "var(--right)" : "var(--dim)"; sub = "continuous mode"; }
+  else if (L.gate === "MOVE") { const s = L.cmd; txt = s === "LEFT" ? "◀ LEFT" : "RIGHT ▶"; col = s === "LEFT" ? "var(--left)" : "var(--right)"; sub = "turning"; }
+  else if (L.gate === "ON") { txt = "ON · THINK"; col = "var(--good)"; sub = "think LEFT or RIGHT steadily"; }
+  else { txt = "OFF"; col = "var(--dim)"; sub = "tap COMMAND to switch on"; }
+  $("state").textContent = txt; $("state").style.color = col; $("sub").textContent = sub;
+
+  // bar: while ON = share of LEFT/RIGHT votes over the last second; otherwise the decoder output
+  const on = L.gate !== "OFF" && L.left !== null && L.left !== undefined;
+  target = on ? clamp(1 - 2 * L.left, -1, 1) : clamp(L.v || 0, -1, 1);
+  $("pl").textContent = on ? Math.round(100 * L.left) + "%" : "";
+  $("pr").textContent = on ? Math.round(100 * (1 - L.left)) + "%" : "";
+  const tk = 2 * L.threshold - 1;                    // where "steady enough" starts on each side
+  $("tl").style.left = (50 - 50 * tk) + "%"; $("tr").style.left = (50 + 50 * tk) + "%";
+  $("tl").style.opacity = $("tr").style.opacity = on ? 0.9 : 0;
+
+  // steady clock (the 2-second rule)
+  if (L.gate === "ON" && L.lead) {
+    holdTarget = clamp(L.steady / L.hold_s, 0, 1);
+    $("holdf").style.background = L.lead === "LEFT" ? "var(--left)" : "var(--right)";
+    $("steady").textContent = L.lead + " steady " + L.steady.toFixed(1) + " / " + L.hold_s.toFixed(1) + " s";
+  } else { holdTarget = 0; $("steady").textContent = L.gate === "OFF" ? "" : " "; }
+
+  // last turn
+  $("last").textContent = L.last ? "Last turn: " + L.last.side + " · " + fmtAgo(L.last.ago) : "No turn yet";
+  if (lastTurnKey !== null && L.turns > lastTurnKey) vib(60);       // a new turn happened: buzz once
+  lastTurnKey = L.turns;
+
+  // COMMAND button
+  if (L.mode !== "switch") setCmd("dis", "COMMAND (continuous mode)");
+  else if (L.gate === "OFF") setCmd(eegOk && !L.busy ? "" : "dis", "COMMAND: OFF");
+  else setCmd("on", "COMMAND: ON");
+
+  // settings sheet shows the Jetson's current values (unless being edited)
+  settings = {threshold: Math.round(100 * L.threshold), hold_s: L.hold_s, move_s: L.move_s};
+  if (performance.now() - tEdited > 1500) showSettings(settings);
+}
+function fmtAgo(s) { return s < 60 ? s.toFixed(0) + " s ago" : Math.floor(s / 60) + " min ago"; }
+function setCmd(cls, text) { const b = $("cmd"); b.className = cls; b.textContent = text; }
+
+// Jetson link watchdog: no message for 1.5 s -> red banner, stop driving
+setInterval(() => {
+  if (performance.now() - tMsg > 1500) {
+    dot($("dJet"), "bad"); $("tJet").textContent = "Jetson lost";
+    banner("Jetson not reachable - check Wi-Fi", false, true); release();
+  }
+}, 250);
+let bannerOn = "";
+function banner(text, amber, force) {
+  const b = $("banner");
+  if (!text) { if (bannerOn && !force) { b.className = ""; bannerOn = ""; } return; }
+  if (bannerOn === text) return;
+  bannerOn = text; b.textContent = text; b.className = "show" + (amber ? " amber" : "");
+}
+
+// ------------------------------------------------------------ smooth animation (60 fps, independent of Wi-Fi)
+let tPrev = performance.now();
+function frame(t) {
+  const dt = Math.min(0.1, (t - tPrev) / 1000); tPrev = t;
+  const k = 1 - Math.exp(-dt / 0.09);              // ~90 ms glide towards the newest value
+  shown += (target - shown) * k; holdShown += (holdTarget - holdShown) * Math.min(1, k * 1.6);
+  $("fl").style.transform = "scaleX(" + Math.max(0, -shown).toFixed(4) + ")";
+  $("fr").style.transform = "scaleX(" + Math.max(0, shown).toFixed(4) + ")";
+  $("holdf").style.transform = "scaleX(" + holdShown.toFixed(4) + ")";
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ------------------------------------------------------------ COMMAND, STOP
+$("cmd").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  if ($("cmd").classList.contains("dis")) { vib(20); return; }
+  vib(35); get("/press");
+});
+$("stop").addEventListener("pointerdown", e => { e.preventDefault(); release(); vib([40, 40, 40]); get("/stop"); });
+
+// ------------------------------------------------------------ FORWARD / BACK: only while held (dead-man)
+let held = null, holdTimer = null;
+const sp = $("sp");
+sp.addEventListener("input", () => { $("spv").textContent = sp.value; });
+function drive(d) { get("/cmd?d=" + d + "&speed=" + sp.value); }
+function press(d, el, e) {
+  e.preventDefault();
+  try { el.setPointerCapture(e.pointerId); } catch (x) {}
+  held = d; el.classList.add("on"); vib(15); drive(d);
+  clearInterval(holdTimer); holdTimer = setInterval(() => held && drive(held), 100);
+}
+function release() {
+  if (!held) return;
+  held = null; clearInterval(holdTimer); drive("S");
+  document.querySelectorAll("#drive .on").forEach(el => el.classList.remove("on"));
+}
+for (const [id, d] of [["fwd", "F"], ["back", "B"]]) {
+  const el = $(id);
+  el.addEventListener("pointerdown", e => press(d, el, e));
+  for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) el.addEventListener(ev, release);
+}
+document.addEventListener("visibilitychange", release);
+window.addEventListener("blur", release);
+window.addEventListener("pagehide", release);
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+// ------------------------------------------------------------ settings sheet
+const LIM = {threshold: [55, 95], hold_s: [0.5, 5], move_s: [0.2, 2]};
+function showSettings(s) {
+  if (!s) return;
+  $("vthreshold").textContent = s.threshold + "%";
+  $("vhold_s").textContent = (+s.hold_s).toFixed(1) + " s";
+  $("vmove_s").textContent = (+s.move_s).toFixed(1) + " s";
+}
+$("gear").addEventListener("click", () => { $("sheet").classList.add("show"); showSettings(settings); });
+$("close").addEventListener("click", () => $("sheet").classList.remove("show"));
+$("sheet").addEventListener("click", e => { if (e.target === $("sheet")) $("sheet").classList.remove("show"); });
+document.querySelectorAll(".step button").forEach(b => b.addEventListener("click", () => {
+  if (!settings) return;
+  const k = b.dataset.k, d = parseFloat(b.dataset.d), [lo, hi] = LIM[k];
+  const v = Math.round(clamp(settings[k] + d, lo, hi) * 10) / 10;
+  settings[k] = v; tEdited = performance.now(); showSettings(settings); vib(10);
+  get("/set?" + k + "=" + v);
+}));
+</script>
+</body>
+</html>
